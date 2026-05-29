@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<!-- build: 1779730188 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huejar - Brand Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<style>
+ :root {
+ --ink: #0F172A;
+ --ink-90: #1a2540;
+ --ink-80: #253352;
+ --ink-70: #334166;
+ --ink-60: #4a5a80;
+ --ink-40: #7a8faa;
+ --ink-20: #b0bfcc;
+ --ink-10: #d8e0e8;
+ --ink-05: #edf0f4;
+ --snow: #FFFFFF;
+ --surface: #F4F5F7;
+ --magenta: #E93D82;
+ --ember: #F76B15;
+ --amber: #F5A524;
+ --fern: #15A36B;
+ --sky: #0EA5E9;
+ --iris: #8B5CF6;
+ --navy: #1E3A8A;
+ --plum: #9D174D;
+ --border: rgba(15,23,42,0.10);
+ --border-strong: rgba(15,23,42,0.18);
+ --radius: 12px;
+ --radius-sm: 6px;
+ --font-display: 'Poppins', sans-serif;
+ --font-body: 'Poppins', sans-serif;
+ }
+
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+ html { scroll-behavior: smooth; }
+
+ body {
+ font-family: var(--font-body);
+ background: var(--snow);
+ color: var(--ink);
+ font-size: 16px;
+ line-height: 1.6;
+ -webkit-font-smoothing: antialiased;
+ }
+
+ /* ── NAV ── */
+ nav {
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ background: rgba(255,255,255,0.92);
+ backdrop-filter: blur(12px);
+ border-bottom: 1px solid var(--border);
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 0 48px;
+ height: 64px;
+ }
+ .nav-logo {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ text-decoration: none;
+ }
+ .nav-logo svg { height: 28px; width: auto; }
+ .nav-pill {
+ background: var(--ink-05);
+ border: 1px solid var(--border);
+ border-radius: 100px;
+ padding: 4px 6px;
+ display: flex;
+ gap: 2px;
+ }
+ .nav-pill a {
+ text-decoration: none;
+ color: var(--ink-60);
+ font-family: var(--font-body);
+ font-size: 12px;
+ font-weight: 500;
+ padding: 5px 12px;
+ border-radius: 100px;
+ transition: all 0.15s;
+ white-space: nowrap;
+ }
+ .nav-pill a:hover { background: var(--snow); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+ /* ── HERO ── */
+ .hero {
+ background: var(--ink);
+ color: var(--snow);
+ padding: 120px 48px 100px;
+ position: relative;
+ overflow: hidden;
+ }
+ .hero::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(139,92,246,0.15) 0%, transparent 60%),
+ radial-gradient(ellipse 50% 80% at 20% 80%, rgba(233,61,130,0.12) 0%, transparent 50%);
+ pointer-events: none;
+ }
+ .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+ .hero-eyebrow {
+ font-family: var(--font-body);
+ font-size: 11px;
+ font-weight: 500;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ color: rgba(255,255,255,0.45);
+ margin-bottom: 24px;
+ }
+ .hero h1 {
+ font-family: var(--font-display);
+ font-size: clamp(52px, 7vw, 96px);
+ font-weight: 800;
+ line-height: 0.95;
+ letter-spacing: -0.03em;
+ margin-bottom: 32px;
+ }
+ .hero h1 em {
+ font-style: normal;
+ color: var(--magenta);
+ }
+ .hero-sub {
+ font-family: var(--font-body);
+ font-size: 18px;
+ font-weight: 300;
+ color: rgba(255,255,255,0.6);
+ max-width: 480px;
+ line-height: 1.7;
+ margin-bottom: 48px;
+ }
+
+ /* ── LAYOUT ── */
+ .page { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+ section { padding: 96px 0; border-bottom: 1px solid var(--border); }
+ section:last-child { border-bottom: none; }
+
+ .section-header { margin-bottom: 56px; }
+ .section-number {
+ font-family: var(--font-body);
+ font-size: 11px;
+ font-weight: 500;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ color: var(--ink-40);
+ margin-bottom: 12px;
+ }
+ .section-title {
+ font-family: var(--font-display);
+ font-size: clamp(28px, 3vw, 40px);
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ line-height: 1.1;
+ }
+ .section-desc {
+ margin-top: 16px;
+ font-size: 16px;
+ color: var(--ink-60);
+ max-width: 560px;
+ font-weight: 300;
+ line-height: 1.7;
+ }
+
+ /* ── LOGO SECTION ── */
+ .logo-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 2px;
+ border-radius: var(--radius);
+ overflow: hidden;
+ }
+ .logo-cell {
+ padding: 48px 40px;
+ display: flex;
+ flex-direction: column;
+ gap: 20px;
+ }
+ .logo-cell.light { background: var(--surface); }
+ .logo-cell.dark { background: var(--ink); }
+ .logo-cell.mid { background: var(--ink-10); }
+ .logo-cell svg { max-width: 100%; height: auto; }
+ .logo-label {
+ font-size: 11px;
+ font-weight: 500;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: var(--ink-40);
+ }
+ .logo-cell.dark .logo-label { color: rgba(255,255,255,0.35); }
+
+ .logo-rules {
+ margin-top: 48px;
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 24px;
+ }
+ .rule-card {
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 28px 32px;
+ }
+ .rule-card h4 {
+ font-family: var(--font-display);
+ font-size: 14px;
+ font-weight: 700;
+ letter-spacing: 0.02em;
+ text-transform: uppercase;
+ margin-bottom: 16px;
+ }
+ .rule-card.do h4 { color: var(--fern); }
+ .rule-card.dont h4 { color: var(--magenta); }
+ .rule-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+ .rule-card ul li {
+ font-size: 14px;
+ color: var(--ink-60);
+ padding-left: 20px;
+ position: relative;
+ line-height: 1.5;
+ }
+ .rule-card ul li::before {
+ position: absolute;
+ left: 0;
+ font-size: 12px;
+ }
+ .rule-card.do ul li::before { content: '✓'; color: var(--fern); }
+ .rule-card.dont ul li::before { content: '✕'; color: var(--magenta); }
+
+ /* ── TYPOGRAPHY ── */
+ .type-showcase {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 2px;
+ border-radius: var(--radius);
+ overflow: hidden;
+ margin-bottom: 48px;
+ }
+ .type-panel {
+ background: var(--surface);
+ padding: 48px 40px;
+ }
+ .type-panel.dark { background: var(--ink); color: var(--snow); }
+ .type-tag {
+ font-size: 11px;
+ font-weight: 500;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ color: var(--ink-40);
+ margin-bottom: 20px;
+ display: block;
+ }
+ .type-panel.dark .type-tag { color: rgba(255,255,255,0.4); }
+ .type-name { font-size: 13px; color: var(--ink-60); margin-top: 16px; }
+ .type-panel.dark .type-name { color: rgba(255,255,255,0.5); }
+
+ .type-scale { margin-top: 0; }
+ .type-row {
+ display: flex;
+ align-items: baseline;
+ gap: 24px;
+ padding: 16px 0;
+ border-bottom: 1px solid var(--border);
+ }
+ .type-row:last-child { border-bottom: none; }
+ .type-meta {
+ width: 120px;
+ flex-shrink: 0;
+ font-size: 11px;
+ color: var(--ink-40);
+ font-weight: 500;
+ }
+ .type-meta span { display: block; }
+ .type-meta .role { color: var(--ink-60); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+ /* ── COLOURS ── */
+ .colour-philosophy {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 16px;
+ margin-bottom: 64px;
+ }
+ .philo-card {
+ border-radius: var(--radius);
+ padding: 32px 28px;
+ position: relative;
+ overflow: hidden;
+ }
+ .philo-pct {
+ font-family: var(--font-display);
+ font-size: 56px;
+ font-weight: 800;
+ letter-spacing: -0.04em;
+ line-height: 1;
+ margin-bottom: 12px;
+ }
+ .philo-name { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+ .philo-desc { font-size: 13px; line-height: 1.6; opacity: 0.75; }
+
+ .palette-grid {
+ display: grid;
+ grid-template-columns: repeat(5, 1fr);
+ gap: 12px;
+ margin-bottom: 16px;
+ }
+ .swatch-card { border-radius: var(--radius-sm); overflow: hidden; }
+ .swatch-block { height: 80px; }
+ .swatch-info {
+ padding: 10px 12px;
+ border: 1px solid var(--border);
+ border-top: none;
+ border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+ }
+ .swatch-name { font-size: 13px; font-weight: 600; display: block; }
+ .swatch-hex { font-size: 11px; color: var(--ink-40); font-family: 'SF Mono', 'Fira Mono', monospace; display: block; margin-top: 2px; }
+ .swatch-values {
+ margin-top: 6px;
+ font-size: 10px;
+ color: var(--ink-40);
+ font-family: 'SF Mono', 'Fira Mono', monospace;
+ line-height: 1.6;
+ }
+
+ /* ── INK TINTS ── */
+ .tints-row {
+ display: flex;
+ border-radius: var(--radius);
+ overflow: hidden;
+ height: 80px;
+ margin-bottom: 24px;
+ }
+ .tint-cell { flex: 1; }
+ .tints-labels {
+ display: flex;
+ gap: 0;
+ }
+ .tint-label {
+ flex: 1;
+ padding: 8px 0;
+ text-align: center;
+ }
+ .tint-label span { display: block; font-size: 10px; color: var(--ink-40); font-family: monospace; }
+ .tint-roles {
+ margin-top: 32px;
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 12px;
+ }
+ .tint-role-card {
+ border: 1px solid var(--border);
+ border-radius: var(--radius-sm);
+ padding: 16px;
+ }
+ .tint-role-swatch {
+ height: 24px;
+ border-radius: 4px;
+ margin-bottom: 10px;
+ }
+ .tint-role-name { font-size: 12px; font-weight: 600; }
+ .tint-role-use { font-size: 11px; color: var(--ink-40); margin-top: 4px; }
+
+ /* ── GRADIENTS ── */
+ .gradient-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 16px;
+ }
+ .gradient-card { border-radius: var(--radius); overflow: hidden; }
+ .gradient-swatch { height: 160px; }
+ .gradient-info { padding: 20px; border: 1px solid var(--border); border-top: none; border-radius: 0 0 var(--radius) var(--radius); }
+ .gradient-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+ .gradient-use { font-size: 12px; color: var(--ink-40); margin-bottom: 10px; }
+ .gradient-code { font-size: 10px; color: var(--ink-40); font-family: monospace; line-height: 1.7; }
+
+ /* ── OFFICE THEME ── */
+ .theme-table {
+ width: 100%;
+ border-collapse: collapse;
+ border-radius: var(--radius);
+ overflow: hidden;
+ border: 1px solid var(--border);
+ }
+ .theme-table th {
+ background: var(--ink);
+ color: rgba(255,255,255,0.7);
+ font-size: 11px;
+ font-weight: 500;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ padding: 14px 20px;
+ text-align: left;
+ }
+ .theme-table td {
+ padding: 14px 20px;
+ font-size: 13px;
+ border-bottom: 1px solid var(--border);
+ vertical-align: middle;
+ }
+ .theme-table tr:last-child td { border-bottom: none; }
+ .theme-table tr:nth-child(even) td { background: var(--surface); }
+ .theme-dot {
+ width: 28px;
+ height: 28px;
+ border-radius: 6px;
+ display: inline-block;
+ vertical-align: middle;
+ }
+ .theme-role { font-weight: 500; }
+ .theme-mapping { color: var(--ink-60); font-size: 12px; }
+ .theme-hex { font-family: monospace; font-size: 11px; color: var(--ink-40); }
+
+ /* ── FORMAT RULES ── */
+ .format-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 16px;
+ }
+ .format-card {
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 28px 32px;
+ }
+ .format-icon {
+ width: 36px;
+ height: 36px;
+ border-radius: 8px;
+ background: var(--ink-05);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ margin-bottom: 16px;
+ font-size: 18px;
+ }
+ .format-name {
+ font-family: var(--font-display);
+ font-size: 17px;
+ font-weight: 700;
+ margin-bottom: 16px;
+ }
+ .format-rules-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+ .format-rules-list li {
+ font-size: 13px;
+ color: var(--ink-60);
+ padding-left: 16px;
+ position: relative;
+ line-height: 1.5;
+ }
+ .format-rules-list li::before {
+ content: '-';
+ position: absolute;
+ left: 0;
+ color: var(--ink-20);
+ font-size: 12px;
+ }
+
+ /* ── DOS AND DONTS ── */
+ .dosdonts-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 32px;
+ }
+ .dosdonts-col h3 {
+ font-family: var(--font-display);
+ font-size: 13px;
+ font-weight: 700;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ margin-bottom: 24px;
+ padding-bottom: 12px;
+ border-bottom: 2px solid;
+ }
+ .dosdonts-col.dos h3 { color: var(--fern); border-color: var(--fern); }
+ .dosdonts-col.donts h3 { color: var(--magenta); border-color: var(--magenta); }
+ .dd-item {
+ display: flex;
+ gap: 14px;
+ padding: 16px 0;
+ border-bottom: 1px solid var(--border);
+ }
+ .dd-item:last-child { border-bottom: none; }
+ .dd-icon {
+ width: 24px;
+ height: 24px;
+ border-radius: 50%;
+ flex-shrink: 0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 11px;
+ font-weight: 700;
+ margin-top: 1px;
+ }
+ .dos .dd-icon { background: rgba(21,163,107,0.12); color: var(--fern); }
+ .donts .dd-icon { background: rgba(233,61,130,0.12); color: var(--magenta); }
+ .dd-text { font-size: 14px; line-height: 1.55; color: var(--ink-70); }
+ .dd-text strong { color: var(--ink); font-weight: 600; }
+
+ /* ── QUICK REF ── */
+ .qr-table {
+ width: 100%;
+ border-collapse: collapse;
+ }
+ .qr-table th {
+ font-size: 11px;
+ font-weight: 500;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: var(--ink-40);
+ padding: 8px 16px;
+ text-align: left;
+ border-bottom: 1px solid var(--border);
+ }
+ .qr-table td {
+ padding: 12px 16px;
+ font-size: 13px;
+ border-bottom: 1px solid var(--border);
+ vertical-align: top;
+ }
+ .qr-table tr:last-child td { border-bottom: none; }
+ .qr-table td:first-child { font-weight: 600; width: 180px; color: var(--ink); }
+ .qr-table td:not(:first-child) { color: var(--ink-60); }
+ .mono { font-family: 'SF Mono', 'Fira Mono', monospace; font-size: 11px; background: var(--ink-05); padding: 2px 6px; border-radius: 4px; color: var(--ink); }
+
+ /* ── VOICE SECTION ── */
+ .voice-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 16px;
+ margin-bottom: 48px;
+ }
+ .voice-card {
+ border-radius: var(--radius);
+ padding: 32px;
+ border: 1px solid var(--border);
+ }
+ .voice-card.featured {
+ background: var(--ink);
+ color: var(--snow);
+ border-color: transparent;
+ grid-column: span 2;
+ }
+ .voice-trait {
+ font-family: var(--font-display);
+ font-size: 20px;
+ font-weight: 700;
+ margin-bottom: 8px;
+ }
+ .voice-card.featured .voice-trait { color: var(--snow); font-size: 28px; margin-bottom: 16px; }
+ .voice-desc { font-size: 14px; color: var(--ink-60); line-height: 1.6; }
+ .voice-card.featured .voice-desc { color: rgba(255,255,255,0.6); font-size: 16px; font-weight: 300; max-width: 600px; }
+ .voice-example {
+ margin-top: 16px;
+ padding-top: 16px;
+ border-top: 1px solid var(--border);
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 12px;
+ }
+ .ve-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+ .ve-label.yes { color: var(--fern); }
+ .ve-label.no { color: var(--magenta); }
+ .ve-text { font-size: 13px; color: var(--ink-60); font-style: italic; }
+
+ /* ── FOOTER ── */
+ footer {
+ background: var(--ink);
+ color: rgba(255,255,255,0.4);
+ padding: 48px;
+ font-size: 13px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ }
+ footer svg { height: 24px; width: auto; opacity: 0.6; }
+
+ /* ── SYSTEM SWITCHER ── */
+ .system-tabs {
+ display: flex;
+ gap: 0;
+ margin-bottom: 64px;
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ overflow: hidden;
+ background: var(--surface);
+ }
+ .system-tab {
+ flex: 1;
+ padding: 20px 24px;
+ border: none;
+ background: transparent;
+ cursor: pointer;
+ text-align: left;
+ border-right: 1px solid var(--border);
+ transition: background 0.15s;
+ }
+ .system-tab:last-child { border-right: none; }
+ .system-tab.active { background: var(--ink); }
+ .system-tab-num {
+ font-size: 10px;
+ font-weight: 600;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ margin-bottom: 6px;
+ color: var(--ink-40);
+ }
+ .system-tab.active .system-tab-num { color: rgba(255,255,255,0.4); }
+ .system-tab-name {
+ font-family: var(--font-display);
+ font-size: 15px;
+ font-weight: 700;
+ color: var(--ink);
+ }
+ .system-tab.active .system-tab-name { color: var(--snow); }
+ .system-tab-desc { font-size: 12px; color: var(--ink-40); margin-top: 4px; }
+ .system-tab.active .system-tab-desc { color: rgba(255,255,255,0.4); }
+
+ .system-content { display: none; }
+ .system-content.active { display: block; }
+
+ /* UI system styles */
+ .ui-grid { display: grid; grid-template-columns: 240px 1fr; gap: 32px; }
+ .ui-sidebar {
+ background: var(--surface);
+ border-radius: var(--radius);
+ padding: 24px;
+ border: 1px solid var(--border);
+ }
+ .ui-main {
+ display: flex;
+ flex-direction: column;
+ gap: 16px;
+ }
+ .ui-sidebar-item {
+ padding: 8px 12px;
+ border-radius: 6px;
+ font-size: 13px;
+ color: var(--ink-60);
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ cursor: pointer;
+ }
+ .ui-sidebar-item.active {
+ background: var(--snow);
+ color: var(--ink);
+ font-weight: 500;
+ border: 1px solid var(--border);
+ }
+ .ui-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-20); flex-shrink: 0; }
+ .ui-sidebar-item.active .ui-dot { background: var(--magenta); }
+ .ui-card {
+ background: var(--snow);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 24px;
+ }
+ .ui-card-title { font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+ .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+ .btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 8px 16px;
+ border-radius: 6px;
+ font-size: 13px;
+ font-weight: 500;
+ font-family: var(--font-body);
+ border: 1px solid transparent;
+ cursor: pointer;
+ }
+ .btn-primary { background: var(--ink); color: var(--snow); }
+ .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+ .btn-accent { background: var(--magenta); color: var(--snow); }
+ .btn-ghost { background: transparent; color: var(--ink-60); border-color: var(--border); }
+ .btn-danger { background: rgba(233,61,130,0.1); color: var(--magenta); border-color: rgba(233,61,130,0.2); }
+ .accent-note {
+ background: rgba(233,61,130,0.06);
+ border: 1px solid rgba(233,61,130,0.15);
+ border-radius: var(--radius-sm);
+ padding: 12px 16px;
+ font-size: 13px;
+ color: var(--ink-60);
+ margin-top: 16px;
+ }
+ .accent-note strong { color: var(--ink); }
+
+ /* Client output system */
+ .client-example {
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ overflow: hidden;
+ }
+ .client-header {
+ padding: 16px 24px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ border-bottom: 1px solid var(--border);
+ background: var(--snow);
+ }
+ .client-body { padding: 32px 24px; background: #F7F7F8; }
+ .client-nav-items { display: flex; gap: 24px; font-size: 13px; color: var(--ink-60); }
+ .client-hero-block {
+ border-radius: var(--radius-sm);
+ padding: 40px 32px;
+ margin-bottom: 16px;
+ color: white;
+ }
+ .client-hero-block h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+ .client-hero-block p { font-size: 14px; opacity: 0.8; }
+ .client-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+ .client-card {
+ background: var(--snow);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-sm);
+ padding: 20px;
+ }
+ .client-card-dot { width: 32px; height: 32px; border-radius: 8px; margin-bottom: 12px; }
+ .client-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+ .client-card p { font-size: 12px; color: var(--ink-60); }
+ .client-note {
+ background: var(--surface);
+ border-radius: var(--radius-sm);
+ padding: 16px 20px;
+ font-size: 13px;
+ color: var(--ink-60);
+ margin-top: 16px;
+ border: 1px solid var(--border);
+ line-height: 1.6;
+ }
+ .client-note strong { color: var(--ink); }
+
+ @media (max-width: 768px) {
+ nav { padding: 0 24px; }
+ .hero { padding: 80px 24px 60px; }
+ .page { padding: 0 24px; }
+ .logo-grid, .type-showcase { grid-template-columns: 1fr; }
+ .palette-grid { grid-template-columns: repeat(2, 1fr); }
+ .colour-philosophy, .gradient-grid { grid-template-columns: 1fr; }
+ .dosdonts-grid, .logo-rules, .format-grid, .voice-grid { grid-template-columns: 1fr; }
+ .tint-roles { grid-template-columns: repeat(2, 1fr); }
+ .ui-grid { grid-template-columns: 1fr; }
+ .client-cards { grid-template-columns: 1fr; }
+ .nav-pill { display: none; }
+ }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+ <a href="#" class="nav-logo">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 154.09">
+ <rect x="5" y="28.99" width="120" height="120" rx="16" ry="16" fill="#15151A"/>
+ <rect x="15.09" y="0" width="100" height="16" rx="5" ry="5" fill="#15151A"/>
+ <path d="M17.78,81.99h62c2.76,0,5,2.24,5,5v9H12.78v-9c0-2.76,2.24-5,5-5Z" transform="translate(-40.21 137.77) rotate(-90)" fill="#E93D82"/>
+ <rect x="26.78" y="81.99" width="72" height="14" transform="translate(-26.21 151.77) rotate(-90)" fill="#F76B15"/>
+ <rect x="40.78" y="81.99" width="72" height="14" transform="translate(-12.21 165.77) rotate(-90)" fill="#F5A524"/>
+ <rect x="54.78" y="81.99" width="72" height="14" transform="translate(1.79 179.77) rotate(-90)" fill="#0EA5E9"/>
+ <path d="M68.78,81.99h72v9c0,2.76-2.24,5-5,5h-62c-2.76,0-5-2.24-5-5v-9h0Z" transform="translate(15.79 193.77) rotate(-90)" fill="#8B5CF6"/>
+ </svg>
+ </a>
+ <div class="nav-pill">
+ <a href="#identity">Identity</a>
+ <a href="#typography">Type</a>
+ <a href="#colour">Colour</a>
+ <a href="#systems">Systems</a>
+ <a href="#rules">Rules</a>
+ <a href="#reference">Reference</a>
+ </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+ <div class="hero-inner">
+ <p class="hero-eyebrow">Huejar - Brand Design System · v1.0</p>
+ <h1>Huejar<br>Brand Guidelines</h1>
+ <p class="hero-sub">The single source of truth for how Huejar looks, speaks, and shows up across every surface.</p>       </div>
+ </div>
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- 1. BRAND IDENTITY -->
+<!-- ═══════════════════════════════════ -->
+<div class="page">
+<section id="identity">
+ <div class="section-header">
+ <p class="section-number">01 - Brand Identity</p>
+ <h2 class="section-title">Logo and mark</h2>
+ <p class="section-desc">The Huejar mark is a jar containing five stacked colour bars - a direct expression of what the product does. Always use supplied SVG files. Never recreate the mark.</p>
+ </div>
+
+ <div class="logo-grid" style="grid-template-columns:1fr 1fr;">
+
+ <!-- Full lockup - on light -->
+ <div class="logo-cell light">
+  <span class="logo-label">Full lockup - on light</span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 564.05 154.09">
+   <rect x="5" y="28.99" width="120" height="120" rx="16" ry="16" fill="#15151A"/>
+   <rect x="15.09" y="0" width="100" height="16" rx="5" ry="5" fill="#15151A"/>
+   <path d="M17.78,81.99h62c2.76,0,5,2.24,5,5v9H12.78v-9c0-2.76,2.24-5,5-5Z" transform="translate(-40.21 137.77) rotate(-90)" fill="#E93D82"/>
+   <rect x="26.78" y="81.99" width="72" height="14" transform="translate(-26.21 151.77) rotate(-90)" fill="#F76B15"/>
+   <rect x="40.78" y="81.99" width="72" height="14" transform="translate(-12.21 165.77) rotate(-90)" fill="#F5A524"/>
+   <rect x="54.78" y="81.99" width="72" height="14" transform="translate(1.79 179.77) rotate(-90)" fill="#0EA5E9"/>
+   <path d="M68.78,81.99h72v9c0,2.76-2.24,5-5,5h-62c-2.76,0-5-2.24-5-5v-9h0Z" transform="translate(15.79 193.77) rotate(-90)" fill="#8B5CF6"/>
+   <path fill="#15151A" d="M161.16,134.78V32.62h20.24v43.05l-2.43-3.24c1.71-4.41,4.47-7.67,8.3-9.78,3.82-2.11,8.3-3.17,13.43-3.17,5.58,0,10.46,1.17,14.64,3.51,4.18,2.34,7.44,5.6,9.78,9.78,2.34,4.18,3.51,9.07,3.51,14.64v47.37h-20.24v-43.05c0-2.88-.56-5.35-1.69-7.42-1.13-2.07-2.7-3.69-4.72-4.86-2.02-1.17-4.39-1.75-7.08-1.75s-4.95.59-7.02,1.75c-2.07,1.17-3.67,2.79-4.79,4.86-1.13,2.07-1.69,4.54-1.69,7.42v43.05h-20.24Z"/>
+   <path fill="#15151A" d="M265.07,136.4c-5.94,0-11-1.28-15.18-3.85-4.18-2.56-7.36-6.14-9.51-10.73-2.16-4.59-3.24-9.94-3.24-16.06v-44.67h20.24v43.05c0,2.79.56,5.24,1.69,7.36,1.12,2.11,2.72,3.76,4.79,4.93,2.07,1.17,4.41,1.75,7.02,1.75s5.06-.58,7.09-1.75c2.02-1.17,3.6-2.81,4.72-4.93,1.12-2.11,1.69-4.57,1.69-7.36v-43.05h20.24v73.68h-18.89v-14.57l1.08,3.24c-1.71,4.41-4.48,7.67-8.3,9.78-3.82,2.11-8.3,3.17-13.43,3.17Z"/>
+   <path fill="#15151A" d="M351.57,136.4c-7.83,0-14.62-1.73-20.38-5.2-5.76-3.46-10.21-8.12-13.36-13.97-3.15-5.85-4.72-12.32-4.72-19.43s1.64-13.94,4.93-19.7c3.28-5.76,7.71-10.3,13.29-13.63,5.58-3.33,11.88-4.99,18.89-4.99,5.85,0,11.02.92,15.52,2.77,4.5,1.84,8.3,4.43,11.4,7.76,3.1,3.33,5.46,7.18,7.08,11.54,1.62,4.36,2.43,9.11,2.43,14.24,0,1.44-.07,2.86-.2,4.25-.13,1.4-.38,2.59-.74,3.58h-55.19v-14.84h43.72l-9.58,7.02c.9-3.87.85-7.31-.13-10.32-.99-3.01-2.72-5.4-5.2-7.15-2.48-1.75-5.51-2.63-9.11-2.63s-6.52.86-9.04,2.56c-2.52,1.71-4.41,4.23-5.67,7.56-1.26,3.33-1.75,7.38-1.48,12.14-.36,4.14.13,7.78,1.48,10.93,1.35,3.15,3.42,5.6,6.21,7.35,2.79,1.75,6.16,2.63,10.12,2.63,3.6,0,6.68-.72,9.24-2.16,2.56-1.44,4.57-3.42,6.01-5.94l16.19,7.69c-1.44,3.6-3.71,6.75-6.82,9.45-3.1,2.7-6.77,4.79-11,6.28-4.23,1.48-8.86,2.23-13.9,2.23Z"/>
+   <path fill="#15151A" d="M404.99,154.09c-1.35,0-2.67-.07-3.98-.2-1.3-.13-2.41-.29-3.31-.47v-17.27c1.53.27,3.06.4,4.59.4,3.87,0,6.77-.81,8.7-2.43,1.93-1.62,2.9-4.05,2.9-7.29V50.45h20.24v76.38c0,5.76-1.15,10.68-3.44,14.78-2.29,4.09-5.62,7.2-9.99,9.31-4.36,2.11-9.6,3.17-15.72,3.17Z"/>
+   <path fill="#15151A" d="M468.38,136.6c-5.31,0-9.9-.86-13.76-2.56-3.87-1.71-6.84-4.16-8.91-7.35-2.07-3.19-3.1-6.99-3.1-11.4,0-4.14.95-7.8,2.83-11,1.89-3.19,4.79-5.87,8.7-8.03,3.91-2.16,8.79-3.69,14.64-4.59l22.54-3.64v14.84l-18.89,3.37c-2.88.54-5.08,1.46-6.61,2.77-1.53,1.31-2.29,3.17-2.29,5.6,0,2.25.85,4,2.56,5.26,1.71,1.26,3.82,1.89,6.34,1.89,3.33,0,6.25-.72,8.77-2.16,2.52-1.44,4.47-3.4,5.87-5.87,1.39-2.47,2.09-5.2,2.09-8.16v-19.16c0-2.79-1.1-5.13-3.31-7.02-2.21-1.89-5.2-2.83-8.97-2.83s-6.77.99-9.51,2.97c-2.75,1.98-4.75,4.59-6.01,7.83l-16.19-7.69c1.44-4.14,3.73-7.69,6.88-10.66,3.15-2.97,6.93-5.26,11.34-6.88,4.41-1.62,9.22-2.43,14.44-2.43,6.21,0,11.69,1.13,16.46,3.37,4.77,2.25,8.48,5.38,11.13,9.38,2.65,4,3.98,8.66,3.98,13.97v48.58h-18.89v-11.88l4.59-.81c-2.16,3.24-4.54,5.92-7.15,8.03-2.61,2.11-5.53,3.69-8.77,4.72-3.24,1.03-6.84,1.55-10.8,1.55Z"/>
+   <path fill="#15151A" d="M520.87,134.98V61.3h18.89v17.68l-1.35-2.56c1.62-6.21,4.3-10.41,8.03-12.62,3.73-2.2,8.16-3.31,13.29-3.31h4.32v17.54h-6.34c-4.95,0-8.95,1.51-12.01,4.52-3.06,3.02-4.59,7.27-4.59,12.75v39.67h-20.24Z"/>
+   <rect x="413.87" y="23.55" width="20.21" height="20.21" rx="2" ry="2" fill="#15151A"/>
+  </svg>
+ </div>
+
+ <!-- Full lockup - on dark -->
+ <div class="logo-cell dark" style="display:flex; flex-direction:column; justify-content:center;">
+  <span class="logo-label">Full lockup - on dark</span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 564.05 154.09">
+   <rect x="5" y="28.99" width="120" height="120" rx="16" ry="16" fill="#FAFAFB"/>
+   <rect x="15.09" y="0" width="100" height="16" rx="5" ry="5" fill="#FAFAFB"/>
+   <path d="M17.78,81.99h62c2.76,0,5,2.24,5,5v9H12.78v-9c0-2.76,2.24-5,5-5Z" transform="translate(-40.21 137.77) rotate(-90)" fill="#E93D82"/>
+   <rect x="26.78" y="81.99" width="72" height="14" transform="translate(-26.21 151.77) rotate(-90)" fill="#F76B15"/>
+   <rect x="40.78" y="81.99" width="72" height="14" transform="translate(-12.21 165.77) rotate(-90)" fill="#F5A524"/>
+   <rect x="54.78" y="81.99" width="72" height="14" transform="translate(1.79 179.77) rotate(-90)" fill="#0EA5E9"/>
+   <path d="M68.78,81.99h72v9c0,2.76-2.24,5-5,5h-62c-2.76,0-5-2.24-5-5v-9h0Z" transform="translate(15.79 193.77) rotate(-90)" fill="#8B5CF6"/>
+   <path fill="#FAFAFB" d="M161.16,134.78V32.62h20.24v43.05l-2.43-3.24c1.71-4.41,4.47-7.67,8.3-9.78,3.82-2.11,8.3-3.17,13.43-3.17,5.58,0,10.46,1.17,14.64,3.51,4.18,2.34,7.44,5.6,9.78,9.78,2.34,4.18,3.51,9.07,3.51,14.64v47.37h-20.24v-43.05c0-2.88-.56-5.35-1.69-7.42-1.13-2.07-2.7-3.69-4.72-4.86-2.02-1.17-4.39-1.75-7.08-1.75s-4.95.59-7.02,1.75c-2.07,1.17-3.67,2.79-4.79,4.86-1.13,2.07-1.69,4.54-1.69,7.42v43.05h-20.24Z"/>
+   <path fill="#FAFAFB" d="M265.07,136.4c-5.94,0-11-1.28-15.18-3.85-4.18-2.56-7.36-6.14-9.51-10.73-2.16-4.59-3.24-9.94-3.24-16.06v-44.67h20.24v43.05c0,2.79.56,5.24,1.69,7.36,1.12,2.11,2.72,3.76,4.79,4.93,2.07,1.17,4.41,1.75,7.02,1.75s5.06-.58,7.09-1.75c2.02-1.17,3.6-2.81,4.72-4.93,1.12-2.11,1.69-4.57,1.69-7.36v-43.05h20.24v73.68h-18.89v-14.57l1.08,3.24c-1.71,4.41-4.48,7.67-8.3,9.78-3.82,2.11-8.3,3.17-13.43,3.17Z"/>
+   <path fill="#FAFAFB" d="M351.57,136.4c-7.83,0-14.62-1.73-20.38-5.2-5.76-3.46-10.21-8.12-13.36-13.97-3.15-5.85-4.72-12.32-4.72-19.43s1.64-13.94,4.93-19.7c3.28-5.76,7.71-10.3,13.29-13.63,5.58-3.33,11.88-4.99,18.89-4.99,5.85,0,11.02.92,15.52,2.77,4.5,1.84,8.3,4.43,11.4,7.76,3.1,3.33,5.46,7.18,7.08,11.54,1.62,4.36,2.43,9.11,2.43,14.24,0,1.44-.07,2.86-.2,4.25-.13,1.4-.38,2.59-.74,3.58h-55.19v-14.84h43.72l-9.58,7.02c.9-3.87.85-7.31-.13-10.32-.99-3.01-2.72-5.4-5.2-7.15-2.48-1.75-5.51-2.63-9.11-2.63s-6.52.86-9.04,2.56c-2.52,1.71-4.41,4.23-5.67,7.56-1.26,3.33-1.75,7.38-1.48,12.14-.36,4.14.13,7.78,1.48,10.93,1.35,3.15,3.42,5.6,6.21,7.35,2.79,1.75,6.16,2.63,10.12,2.63,3.6,0,6.68-.72,9.24-2.16,2.56-1.44,4.57-3.42,6.01-5.94l16.19,7.69c-1.44,3.6-3.71,6.75-6.82,9.45-3.1,2.7-6.77,4.79-11,6.28-4.23,1.48-8.86,2.23-13.9,2.23Z"/>
+   <path fill="#FAFAFB" d="M404.99,154.09c-1.35,0-2.67-.07-3.98-.2-1.3-.13-2.41-.29-3.31-.47v-17.27c1.53.27,3.06.4,4.59.4,3.87,0,6.77-.81,8.7-2.43,1.93-1.62,2.9-4.05,2.9-7.29V50.45h20.24v76.38c0,5.76-1.15,10.68-3.44,14.78-2.29,4.09-5.62,7.2-9.99,9.31-4.36,2.11-9.6,3.17-15.72,3.17Z"/>
+   <path fill="#FAFAFB" d="M468.38,136.6c-5.31,0-9.9-.86-13.76-2.56-3.87-1.71-6.84-4.16-8.91-7.35-2.07-3.19-3.1-6.99-3.1-11.4,0-4.14.95-7.8,2.83-11,1.89-3.19,4.79-5.87,8.7-8.03,3.91-2.16,8.79-3.69,14.64-4.59l22.54-3.64v14.84l-18.89,3.37c-2.88.54-5.08,1.46-6.61,2.77-1.53,1.31-2.29,3.17-2.29,5.6,0,2.25.85,4,2.56,5.26,1.71,1.26,3.82,1.89,6.34,1.89,3.33,0,6.25-.72,8.77-2.16,2.52-1.44,4.47-3.4,5.87-5.87,1.39-2.47,2.09-5.2,2.09-8.16v-19.16c0-2.79-1.1-5.13-3.31-7.02-2.21-1.89-5.2-2.83-8.97-2.83s-6.77.99-9.51,2.97c-2.75,1.98-4.75,4.59-6.01,7.83l-16.19-7.69c1.44-4.14,3.73-7.69,6.88-10.66,3.15-2.97,6.93-5.26,11.34-6.88,4.41-1.62,9.22-2.43,14.44-2.43,6.21,0,11.69,1.13,16.46,3.37,4.77,2.25,8.48,5.38,11.13,9.38,2.65,4,3.98,8.66,3.98,13.97v48.58h-18.89v-11.88l4.59-.81c-2.16,3.24-4.54,5.92-7.15,8.03-2.61,2.11-5.53,3.69-8.77,4.72-3.24,1.03-6.84,1.55-10.8,1.55Z"/>
+   <path fill="#FAFAFB" d="M520.87,134.98V61.3h18.89v17.68l-1.35-2.56c1.62-6.21,4.3-10.41,8.03-12.62,3.73-2.2,8.16-3.31,13.29-3.31h4.32v17.54h-6.34c-4.95,0-8.95,1.51-12.01,4.52-3.06,3.02-4.59,7.27-4.59,12.75v39.67h-20.24Z"/>
+   <rect x="413.87" y="23.55" width="20.21" height="20.21" rx="2" ry="2" fill="#FAFAFB"/>
+  </svg>
+ </div>
+
+ <!-- Icon mark - on light -->
+ <div class="logo-cell light">
+  <span class="logo-label">Icon mark - on light</span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="80" viewBox="0 0 130 154.09" style="display:block; margin-top:16px;">
+   <rect x="5" y="28.99" width="120" height="120" rx="16" ry="16" fill="#15151A"/>
+   <rect x="15.09" y="0" width="100" height="16" rx="5" ry="5" fill="#15151A"/>
+   <path d="M17.78,81.99h62c2.76,0,5,2.24,5,5v9H12.78v-9c0-2.76,2.24-5,5-5Z" transform="translate(-40.21 137.77) rotate(-90)" fill="#E93D82"/>
+   <rect x="26.78" y="81.99" width="72" height="14" transform="translate(-26.21 151.77) rotate(-90)" fill="#F76B15"/>
+   <rect x="40.78" y="81.99" width="72" height="14" transform="translate(-12.21 165.77) rotate(-90)" fill="#F5A524"/>
+   <rect x="54.78" y="81.99" width="72" height="14" transform="translate(1.79 179.77) rotate(-90)" fill="#0EA5E9"/>
+   <path d="M68.78,81.99h72v9c0,2.76-2.24,5-5,5h-62c-2.76,0-5-2.24-5-5v-9h0Z" transform="translate(15.79 193.77) rotate(-90)" fill="#8B5CF6"/>
+  </svg>
+ </div>
+
+ <!-- Icon mark - on dark -->
+ <div class="logo-cell dark">
+  <span class="logo-label">Icon mark - on dark</span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="80" viewBox="0 0 130 154.09" style="display:block; margin-top:16px;">
+   <rect x="5" y="28.99" width="120" height="120" rx="16" ry="16" fill="#FAFAFB"/>
+   <rect x="15.09" y="0" width="100" height="16" rx="5" ry="5" fill="#FAFAFB"/>
+   <path d="M17.78,81.99h62c2.76,0,5,2.24,5,5v9H12.78v-9c0-2.76,2.24-5,5-5Z" transform="translate(-40.21 137.77) rotate(-90)" fill="#E93D82"/>
+   <rect x="26.78" y="81.99" width="72" height="14" transform="translate(-26.21 151.77) rotate(-90)" fill="#F76B15"/>
+   <rect x="40.78" y="81.99" width="72" height="14" transform="translate(-12.21 165.77) rotate(-90)" fill="#F5A524"/>
+   <rect x="54.78" y="81.99" width="72" height="14" transform="translate(1.79 179.77) rotate(-90)" fill="#0EA5E9"/>
+   <path d="M68.78,81.99h72v9c0,2.76-2.24,5-5,5h-62c-2.76,0-5-2.24-5-5v-9h0Z" transform="translate(15.79 193.77) rotate(-90)" fill="#8B5CF6"/>
+  </svg>
+ </div>
+
+ <!-- Mono black - on light -->
+ <div class="logo-cell light">
+  <span class="logo-label">Mono black</span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="80" viewBox="0 0 130 154.09" style="display:block; margin-top:16px;">
+   <defs><mask id="lkC"><rect x="0" y="0" width="130" height="154.09" fill="white"/>
+   <rect x="40.78" y="51.99" width="72" height="74" rx="5" ry="5" fill="black"/></mask></defs>
+   <rect x="5" y="28.99" width="120" height="120" rx="16" ry="16" fill="#0F172A" mask="url(#lkC)"/>
+   <rect x="15.09" y="0" width="100" height="16" rx="5" ry="5" fill="#0F172A"/>
+  </svg>
+ </div>
+
+ <!-- Mono white - on dark -->
+ <div class="logo-cell dark">
+  <span class="logo-label">Mono white</span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="80" viewBox="0 0 130 154.09" style="display:block; margin-top:16px;">
+   <defs><mask id="lkD"><rect x="0" y="0" width="130" height="154.09" fill="white"/>
+   <rect x="40.78" y="51.99" width="72" height="74" rx="5" ry="5" fill="black"/></mask></defs>
+   <rect x="5" y="28.99" width="120" height="120" rx="16" ry="16" fill="#FFFFFF" mask="url(#lkD)"/>
+   <rect x="15.09" y="0" width="100" height="16" rx="5" ry="5" fill="#FFFFFF"/>
+  </svg>
+ </div>
+
+</div>
+<div class="logo-rules" style="margin-top:48px;">
+ <div class="rule-card do">
+ <h4>Do</h4>
+ <ul>
+ <li>Use the supplied SVG files - always</li>
+ <li>Use the full lockup when space allows (min 200px wide)</li>
+ <li>Use the icon mark alone when width is under 200px</li>
+ <li>Apply on white or Ink backgrounds as a first preference</li>
+        <li>On coloured or photographic backgrounds use the mono white variant on dark grounds and mono black on light grounds</li>
+ <li>Maintain clear space of at least 1× the mark height on all sides</li>
+ <li>Use the mono white variant on photography</li>
+ </ul>
+ </div>
+ <div class="rule-card dont">
+ <h4>Don't</h4>
+ <ul>
+ <li>Recreate, redraw, or retype the wordmark</li>
+ <li>Change the colour of the bar stack within the jar</li>
+ <li>Rotate, skew, stretch, or distort the mark</li>
+ <li>Apply a drop shadow or gradient overlay</li>
+ <li>Place on a busy or coloured background without approval</li>
+ <li>Use the wordmark at under 120px wide</li>
+ </ul>
+ </div>
+ </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- 2. VOICE -->
+<!-- ═══════════════════════════════════ -->
+<section id="voice">
+ <div class="section-header">
+ <p class="section-number">02 - Voice and Tone</p>
+ <h2 class="section-title">How Huejar speaks</h2>
+ <p class="section-desc">Every word is part of the brand. Write like a smart colleague - not a press release, not a chatbot.</p>
+ </div>
+
+ <div class="voice-grid">
+ <div class="voice-card featured">
+ <p class="voice-trait">Write with purpose. Say less, mean more.</p>
+ <p class="voice-desc">That's the product promise. It's also the writing rule. If a sentence could be shorter without losing meaning, cut it. If a word could be plainer, swap it. Huejar is confident without being arrogant, direct without being cold, and design-led without being pretentious.</p>
+ </div>
+ <div class="voice-card">
+ <p class="voice-trait">Clear</p>
+ <p class="voice-desc">Say what you mean. Lead with the most important idea. Avoid jargon - if you have to explain what a word means, don't use it.</p>
+ <div class="voice-example">
+ <div><p class="ve-label yes">Write this</p><p class="ve-text">"Add your logo. We'll do the rest."</p></div>
+ <div><p class="ve-label no">Not this</p><p class="ve-text">"Upload your visual identity assets to our platform."</p></div>
+ </div>
+ </div>
+ <div class="voice-card">
+ <p class="voice-trait">Confident</p>
+ <p class="voice-desc">Don't hedge. State things plainly. Trust that the reader is smart - they don't need everything over-explained.</p>
+ <div class="voice-example">
+ <div><p class="ve-label yes">Write this</p><p class="ve-text">"Your brand, always on."</p></div>
+ <div><p class="ve-label no">Not this</p><p class="ve-text">"We help ensure that your brand guidelines can potentially be accessed more easily."</p></div>
+ </div>
+ </div>
+ <div class="voice-card">
+ <p class="voice-trait">Human</p>
+ <p class="voice-desc">Write for a person, not an audience. Use contractions. Avoid passive voice. If you'd sound weird saying it out loud, rewrite it.</p>
+ <div class="voice-example">
+ <div><p class="ve-label yes">Write this</p><p class="ve-text">"Something went wrong. Let's try that again."</p></div>
+ <div><p class="ve-label no">Not this</p><p class="ve-text">"An error has been encountered. Please retry your submission."</p></div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- 3. TYPOGRAPHY -->
+<!-- ═══════════════════════════════════ -->
+<section id="typography">
+  <div class="section-header">
+    <p class="section-number">03 - Typography</p>
+    <h2 class="section-title">Poppins</h2>
+    <p class="section-desc">One typeface across all weights. Poppins handles display, headlines, body, and labels - consistent and clear at every size.</p>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:2px; border-radius:var(--radius); overflow:hidden;">
+
+    <div style="background:var(--surface); padding:40px 48px; display:grid; grid-template-columns:120px 1fr; align-items:start; gap:32px;">
+      <div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-40); margin-bottom:6px;">Heading</div>
+        <div style="font-size:12px; color:var(--ink-40);">Poppins Bold</div>
+      </div>
+      <div style="font-family:'Poppins',sans-serif; font-weight:700; font-size:48px; line-height:1.1; color:var(--ink);">Expand the horizon</div>
+    </div>
+
+    <div style="background:var(--surface); padding:40px 48px; display:grid; grid-template-columns:120px 1fr; align-items:start; gap:32px;">
+      <div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-40); margin-bottom:6px;">Subheading</div>
+        <div style="font-size:12px; color:var(--ink-40);">Poppins SemiBold</div>
+      </div>
+      <div style="font-family:'Poppins',sans-serif; font-weight:600; font-size:24px; line-height:1.3; color:var(--ink);">Forward in motion</div>
+    </div>
+
+    <div style="background:var(--surface); padding:40px 48px; display:grid; grid-template-columns:120px 1fr; align-items:start; gap:32px;">
+      <div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-40); margin-bottom:6px;">Body</div>
+        <div style="font-size:12px; color:var(--ink-40);">Poppins Regular</div>
+      </div>
+      <div style="font-family:'Poppins',sans-serif; font-weight:400; font-size:16px; line-height:1.75; color:var(--ink);">Jump beyond fear, explore quiet wisdom, and kindle the zest for human potential.</div>
+    </div>
+
+    <div style="background:var(--surface); padding:40px 48px; display:grid; grid-template-columns:120px 1fr; align-items:center; gap:32px;">
+      <div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-40); margin-bottom:6px;">Label</div>
+        <div style="font-size:12px; color:var(--ink-40);">Poppins Medium</div>
+      </div>
+      <div style="font-family:'Poppins',sans-serif; font-weight:500; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-40);">Primary colour - hex value</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- 4. COLOUR PHILOSOPHY -->
+<!-- ═══════════════════════════════════ -->
+<section id="colour">
+ <div class="section-header">
+ <p class="section-number">04 - Colour</p>
+ <h2 class="section-title">Ink-led. Accent-driven.</h2>
+ <p class="section-desc">Huejar's palette reflects the product - a full spectrum held inside a structured container. In practice, restraint is the rule. The accent colours earn their space.</p>
+ </div>
+
+ <div class="colour-philosophy">
+ <div class="philo-card" style="background:var(--ink); color:var(--snow);">
+ <div class="philo-pct">60%</div>
+ <div class="philo-name">Ink and white</div>
+ <div class="philo-desc">Backgrounds, text, structure. The foundation that makes every accent sing. Default to Ink on white or white on Ink.</div>
+ </div>
+ <div class="philo-card" style="background:var(--ink-05); border:1px solid var(--border);">
+ <div class="philo-pct" style="color:var(--ink-40);">30%</div>
+ <div class="philo-name">Ink tints</div>
+ <div class="philo-desc">Surfaces, borders, dividers, slide backgrounds. The cool-grey ramp derived from Ink. Creates depth without introducing new hues.</div>
+ </div>
+ <div class="philo-card" style="background: linear-gradient(135deg, rgba(233,61,130,0.08), rgba(139,92,246,0.08)); border:1px solid rgba(139,92,246,0.15);">
+ <div class="philo-pct" style="background:linear-gradient(135deg,var(--magenta),var(--iris)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">10%</div>
+ <div class="philo-name">Accent colours</div>
+ <div class="philo-desc">Highlights, calls to action, data visualisation, the jar mark. Each accent has a defined context. Use one at a time.</div>
+ </div>
+ </div>
+
+ <!-- PRIMARY PALETTE -->
+ <h3 style="font-family:var(--font-display); font-size:16px; font-weight:700; margin-bottom:20px; color:var(--ink-60); text-transform:uppercase; letter-spacing:0.08em;">Anchors</h3>
+ <div class="palette-grid" style="grid-template-columns:repeat(2,1fr); margin-bottom:40px;">
+ <div class="swatch-card">
+ <div class="swatch-block" style="background:#0F172A;"></div>
+ <div class="swatch-info"><span class="swatch-name">Ink</span><span class="swatch-hex">#0F172A</span><div class="swatch-values">RGB 15 23 42<br>CMYK 64 45 0 84<br>OKLCH 12% -0.01 264</div></div>
+ </div>
+ <div class="swatch-card">
+ <div class="swatch-block" style="background:#FFFFFF; border:1px solid var(--border);"></div>
+ <div class="swatch-info"><span class="swatch-name">White</span><span class="swatch-hex">#FFFFFF</span><div class="swatch-values">RGB 255 255 255<br>CMYK 0 0 0 0<br>OKLCH 100% 0 0</div></div>
+ </div>
+ </div>
+
+ <h3 style="font-family:var(--font-display); font-size:16px; font-weight:700; margin-bottom:20px; color:var(--ink-60); text-transform:uppercase; letter-spacing:0.08em; margin-top:40px;">Supporting neutral</h3>
+  <div class="palette-grid" style="grid-template-columns:repeat(2,1fr); margin-bottom:40px;">
+    <div class="swatch-card">
+      <div class="swatch-block" style="background:#F4F5F7; border:1px solid var(--border);"></div>
+      <div class="swatch-info"><span class="swatch-name">Mist</span><span class="swatch-hex">#F4F5F7</span><div class="swatch-values">RGB 244 245 247<br>CMYK 1 1 0 3<br>OKLCH 97% -0.00 264</div></div>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-display); font-size:16px; font-weight:700; margin-bottom:20px; color:var(--ink-60); text-transform:uppercase; letter-spacing:0.08em;">Accent palette</h3>
+ <div class="palette-grid">
+ <div class="swatch-card">
+ <div class="swatch-block" style="background:#E93D82;"></div>
+ <div class="swatch-info"><span class="swatch-name">Magenta</span><span class="swatch-hex">#E93D82</span><div class="swatch-values">RGB 233 61 130<br>CMYK 0 74 44 9<br>OKLCH 58% 0.21 354</div></div>
+ </div>
+ <div class="swatch-card">
+ <div class="swatch-block" style="background:#F76B15;"></div>
+ <div class="swatch-info"><span class="swatch-name">Ember</span><span class="swatch-hex">#F76B15</span><div class="swatch-values">RGB 247 107 21<br>CMYK 0 57 91 3<br>OKLCH 65% 0.20 42</div></div>
+ </div>
+ <div class="swatch-card">
+ <div class="swatch-block" style="background:#F5A524;"></div>
+ <div class="swatch-info"><span class="swatch-name">Amber</span><span class="swatch-hex">#F5A524</span><div class="swatch-values">RGB 245 165 36<br>CMYK 0 33 85 4<br>OKLCH 74% 0.17 72</div></div>
+ </div>
+ <div class="swatch-card">
+ <div class="swatch-block" style="background:#15A36B;"></div>
+ <div class="swatch-info"><span class="swatch-name">Fern</span><span class="swatch-hex">#15A36B</span><div class="swatch-values">RGB 21 163 107<br>CMYK 87 0 34 36<br>OKLCH 62% 0.14 162</div></div>
+ </div>
+ <div class="swatch-card">
+ <div class="swatch-block" style="background:#0EA5E9;"></div>
+ <div class="swatch-info"><span class="swatch-name">Sky</span><span class="swatch-hex">#0EA5E9</span><div class="swatch-values">RGB 14 165 233<br>CMYK 94 29 0 9<br>OKLCH 67% 0.16 221</div></div>
+ </div>
+ </div>
+ <div class="palette-grid" style="margin-top:12px;">
+ <div class="swatch-card">
+ <div class="swatch-block" style="background:#8B5CF6;"></div>
+ <div class="swatch-info"><span class="swatch-name">Iris</span><span class="swatch-hex">#8B5CF6</span><div class="swatch-values">RGB 139 92 246<br>CMYK 43 63 0 4<br>OKLCH 58% 0.21 292</div></div>
+ </div>
+ <div class="swatch-card">
+ <div class="swatch-block" style="background:#1E3A8A;"></div>
+ <div class="swatch-info"><span class="swatch-name">Navy</span><span class="swatch-hex">#1E3A8A</span><div class="swatch-values">RGB 30 58 138<br>CMYK 78 58 0 46<br>OKLCH 32% 0.10 267</div></div>
+ </div>
+ <div class="swatch-card">
+ <div class="swatch-block" style="background:#9D174D;"></div>
+ <div class="swatch-info"><span class="swatch-name">Plum</span><span class="swatch-hex">#9D174D</span><div class="swatch-values">RGB 157 23 77<br>CMYK 0 85 51 38<br>OKLCH 38% 0.17 354</div></div>
+ </div>
+ </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- 5. INK TINTS -->
+<!-- ═══════════════════════════════════ -->
+<section id="tints">
+ <div class="section-header">
+ <p class="section-number">05 - Ink Tints</p>
+ <h2 class="section-title">The grey ramp</h2>
+ <p class="section-desc">All grey values are derived from Ink (#0F172A) as opacity steps on white. This keeps the palette coherent - greys stay cool and never turn muddy.</p>
+ </div>
+
+ <div class="tints-row">
+ <div class="tint-cell" style="background:#0F172A;"></div>
+ <div class="tint-cell" style="background:#1a2540;"></div>
+ <div class="tint-cell" style="background:#253352;"></div>
+ <div class="tint-cell" style="background:#334166;"></div>
+ <div class="tint-cell" style="background:#4a5a80;"></div>
+ <div class="tint-cell" style="background:#7a8faa;"></div>
+ <div class="tint-cell" style="background:#b0bfcc;"></div>
+ <div class="tint-cell" style="background:#d8e0e8;"></div>
+ <div class="tint-cell" style="background:#edf0f4;"></div>
+ <div class="tint-cell" style="background:#F4F5F7; border-right:1px solid var(--border);"></div>
+ </div>
+ <div class="tints-labels">
+ <div class="tint-label"><span>Ink</span><span>#0F172A</span></div>
+ <div class="tint-label"><span>90</span><span>#1a2540</span></div>
+ <div class="tint-label"><span>80</span><span>#253352</span></div>
+ <div class="tint-label"><span>70</span><span>#334166</span></div>
+ <div class="tint-label"><span>60</span><span>#4a5a80</span></div>
+ <div class="tint-label"><span>40</span><span>#7a8faa</span></div>
+ <div class="tint-label"><span>20</span><span>#b0bfcc</span></div>
+ <div class="tint-label"><span>10</span><span>#d8e0e8</span></div>
+ <div class="tint-label"><span>05</span><span>#edf0f4</span></div>
+ <div class="tint-label"><span>Mist</span><span>#F4F5F7</span></div>
+ </div>
+
+ <div class="tint-roles">
+ <div class="tint-role-card">
+ <div class="tint-role-swatch" style="background:#0F172A;"></div>
+ <div class="tint-role-name">Primary text</div>
+ <div class="tint-role-use">Ink - headings, body copy, UI labels</div>
+ </div>
+ <div class="tint-role-card">
+ <div class="tint-role-swatch" style="background:#4a5a80;"></div>
+ <div class="tint-role-name">Secondary text</div>
+ <div class="tint-role-use">Ink-60 - supporting copy, descriptions</div>
+ </div>
+ <div class="tint-role-card">
+ <div class="tint-role-swatch" style="background:#7a8faa;"></div>
+ <div class="tint-role-name">Placeholder / hint</div>
+ <div class="tint-role-use">Ink-40 - labels, captions, disabled</div>
+ </div>
+ <div class="tint-role-card">
+ <div class="tint-role-swatch" style="background:#d8e0e8;"></div>
+ <div class="tint-role-name">Borders</div>
+ <div class="tint-role-use">Ink-10 - dividers, input borders, cards</div>
+ </div>
+ <div class="tint-role-card">
+ <div class="tint-role-swatch" style="background:#edf0f4;"></div>
+ <div class="tint-role-name">Subtle fill</div>
+ <div class="tint-role-use">Ink-05 - tag backgrounds, hover states</div>
+ </div>
+ <div class="tint-role-card">
+ <div class="tint-role-swatch" style="background:#F4F5F7; border:1px solid var(--border);"></div>
+ <div class="tint-role-name">Mist</div>
+ <div class="tint-role-use">Mist - page bg, card backgrounds, slide backgrounds</div>
+ </div>
+ </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- 6. GRADIENTS -->
+<!-- ═══════════════════════════════════ -->
+<section id="gradients">
+ <div class="section-header">
+ <p class="section-number">06 - Approved gradients</p>
+ <h2 class="section-title">Used sparingly, always intentional</h2>
+ <p class="section-desc">Three brand gradients approved for hero sections, divider slides, and social covers. Never use on body copy or UI components.</p>
+ </div>
+
+ <div class="gradient-grid">
+ <div class="gradient-card">
+ <div class="gradient-swatch" style="background:linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #8B5CF6 100%);"></div>
+ <div class="gradient-info">
+ <div class="gradient-name">Midnight Arc</div>
+ <div class="gradient-use">Dark hero sections, presentation title slides</div>
+ <div class="gradient-code">linear-gradient(135deg,<br>#0F172A 0%, #1E3A8A 60%,<br>#8B5CF6 100%)</div>
+ </div>
+ </div>
+ <div class="gradient-card">
+ <div class="gradient-swatch" style="background:linear-gradient(135deg, #E93D82 0%, #F76B15 50%, #F5A524 100%);"></div>
+ <div class="gradient-info">
+ <div class="gradient-name">Spectrum Warm</div>
+ <div class="gradient-use">Social covers, campaign accents, the jar mark reference</div>
+ <div class="gradient-code">linear-gradient(135deg,<br>#E93D82 0%, #F76B15 50%,<br>#F5A524 100%)</div>
+ </div>
+ </div>
+ <div class="gradient-card">
+ <div class="gradient-swatch" style="background:linear-gradient(135deg, #0EA5E9 0%, #8B5CF6 50%, #E93D82 100%);"></div>
+ <div class="gradient-info">
+ <div class="gradient-name">Spectrum Cool</div>
+ <div class="gradient-use">Social covers, feature highlights, divider slides</div>
+ <div class="gradient-code">linear-gradient(135deg,<br>#0EA5E9 0%, #8B5CF6 50%,<br>#E93D82 100%)</div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- 7. OFFICE THEME -->
+<!-- ═══════════════════════════════════ -->
+<section id="office">
+ <div class="section-header">
+ <p class="section-number">07 - Office theme</p>
+ <h2 class="section-title">PowerPoint and Word colour slots</h2>
+ <p class="section-desc">The Huejar Office theme maps brand colours to Microsoft's 12 fixed colour slots. Apply via <span class="mono">Huejar-Office-Theme.xml</span>. Never override theme colours with custom hex on individual elements.</p>
+ </div>
+
+ <table class="theme-table">
+ <thead>
+ <tr>
+ <th>Slot</th>
+ <th>Colour</th>
+ <th>Brand name</th>
+ <th>Hex</th>
+ <th>Usage</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr><td><span class="theme-dot" style="background:#0F172A;"></span></td><td class="theme-role">Dark 1</td><td>Ink</td><td class="theme-hex">#0F172A</td><td class="theme-mapping">Primary text, dark backgrounds</td></tr>
+ <tr><td><span class="theme-dot" style="background:#FFFFFF; border:1px solid var(--border);"></span></td><td class="theme-role">Light 1</td><td>White</td><td class="theme-hex">#FFFFFF</td><td class="theme-mapping">Primary background, reversed text</td></tr>
+ <tr><td><span class="theme-dot" style="background:#1E3A8A;"></span></td><td class="theme-role">Dark 2</td><td>Navy</td><td class="theme-hex">#1E3A8A</td><td class="theme-mapping">Secondary dark surfaces, callouts</td></tr>
+ <tr><td><span class="theme-dot" style="background:#F4F5F7; border:1px solid var(--border);"></span></td><td class="theme-role">Light 2</td><td>Mist</td><td class="theme-hex">#F4F5F7</td><td class="theme-mapping">Slide backgrounds, section fills</td></tr>
+ <tr><td><span class="theme-dot" style="background:#E93D82;"></span></td><td class="theme-role">Accent 1</td><td>Magenta</td><td class="theme-hex">#E93D82</td><td class="theme-mapping">Primary accent, CTAs, highlights</td></tr>
+ <tr><td><span class="theme-dot" style="background:#F5A524;"></span></td><td class="theme-role">Accent 2</td><td>Amber</td><td class="theme-hex">#F5A524</td><td class="theme-mapping">Data series 1, warm accents</td></tr>
+ <tr><td><span class="theme-dot" style="background:#15A36B;"></span></td><td class="theme-role">Accent 3</td><td>Fern</td><td class="theme-hex">#15A36B</td><td class="theme-mapping">Success states, data series 2</td></tr>
+ <tr><td><span class="theme-dot" style="background:#0EA5E9;"></span></td><td class="theme-role">Accent 4</td><td>Sky</td><td class="theme-hex">#0EA5E9</td><td class="theme-mapping">Links, info states, data series 3</td></tr>
+ <tr><td><span class="theme-dot" style="background:#8B5CF6;"></span></td><td class="theme-role">Accent 5</td><td>Iris</td><td class="theme-hex">#8B5CF6</td><td class="theme-mapping">Data series 4, creative accents</td></tr>
+ <tr><td><span class="theme-dot" style="background:#9D174D;"></span></td><td class="theme-role">Accent 6</td><td>Plum</td><td class="theme-hex">#9D174D</td><td class="theme-mapping">Data series 5, deep accents</td></tr>
+ <tr><td><span class="theme-dot" style="background:#0EA5E9;"></span></td><td class="theme-role">Hyperlink</td><td>Sky</td><td class="theme-hex">#0EA5E9</td><td class="theme-mapping">All hyperlinks</td></tr>
+ <tr><td><span class="theme-dot" style="background:#8B5CF6;"></span></td><td class="theme-role">Followed link</td><td>Iris</td><td class="theme-hex">#8B5CF6</td><td class="theme-mapping">Visited hyperlinks</td></tr>
+ </tbody>
+ </table>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- 8. THREE DESIGN SYSTEMS -->
+<!-- ═══════════════════════════════════ -->
+<section id="systems">
+ <div class="section-header">
+ <p class="section-number">08 - Design systems</p>
+ <h2 class="section-title">Three systems, one brand</h2>
+ <p class="section-desc">Huejar operates across three distinct contexts. Each has its own rules - but all draw from the same brand foundation.</p>
+ </div>
+
+ <div class="system-tabs" id="systemTabs">
+ <button class="system-tab active" data-tab="brand">
+ <div class="system-tab-num">System 1</div>
+ <div class="system-tab-name">Brand and marketing</div>
+ <div class="system-tab-desc">Website, campaigns, comms</div>
+ </button>
+ <button class="system-tab" data-tab="admin">
+ <div class="system-tab-num">System 2</div>
+ <div class="system-tab-name">Admin UI</div>
+ <div class="system-tab-desc">Staff and client operators</div>
+ </button>
+ <button class="system-tab" data-tab="output">
+ <div class="system-tab-num">System 3</div>
+ <div class="system-tab-name">Client output</div>
+ <div class="system-tab-desc">End-user brand portals</div>
+ </button>
+ </div>
+
+ <!-- System 1 -->
+ <div class="system-content active" id="tab-brand">
+ <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+ <div>
+ <h3 style="font-family:var(--font-display); font-size:20px; font-weight:700; margin-bottom:16px;">Brand and marketing</h3>
+ <p style="font-size:14px; color:var(--ink-60); line-height:1.7; margin-bottom:24px;">The full Huejar brand expression. Poppins, the complete palette, bold layouts. This is where the brand personality shows up at full volume.</p>
+ <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+ <li style="font-size:13px; color:var(--ink-60); padding-left:16px; position:relative;"><span style="position:absolute;left:0;color:var(--ink-20);">-</span>Typography: Poppins across all weights</li>
+ <li style="font-size:13px; color:var(--ink-60); padding-left:16px; position:relative;"><span style="position:absolute;left:0;color:var(--ink-20);">-</span>Primary surface: white on Ink or Ink on white</li>
+ <li style="font-size:13px; color:var(--ink-60); padding-left:16px; position:relative;"><span style="position:absolute;left:0;color:var(--ink-20);">-</span>Accent: Magenta for primary CTAs</li>
+ <li style="font-size:13px; color:var(--ink-60); padding-left:16px; position:relative;"><span style="position:absolute;left:0;color:var(--ink-20);">-</span>Imagery: high-key product screenshots only. No illustration.</li>
+ <li style="font-size:13px; color:var(--ink-60); padding-left:16px; position:relative;"><span style="position:absolute;left:0;color:var(--ink-20);">-</span>Gradients: Midnight Arc and Spectrum variants for hero use</li>
+ </ul>
+ </div>
+ <div style="background:var(--ink); border-radius:var(--radius); padding:40px; color:var(--snow); display:flex; flex-direction:column; justify-content:space-between; min-height:280px;">
+ <div style="font-family:'Poppins',sans-serif; font-weight:800; font-size:36px; letter-spacing:-0.03em; line-height:1.05;">Brand<br>guidelines,<br>clear.</div>
+ <div style="display:flex; gap:8px; margin-top:24px;">
+ <button style="background:var(--magenta); color:white; border:none; padding:10px 20px; border-radius:6px; font-family:'Poppins',sans-serif; font-size:13px; font-weight:500; cursor:pointer;">Get started</button>
+ <button style="background:transparent; color:rgba(255,255,255,0.6); border:1px solid rgba(255,255,255,0.2); padding:10px 20px; border-radius:6px; font-family:'Poppins',sans-serif; font-size:13px; cursor:pointer;">See an example</button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- System 2 -->
+ <div class="system-content" id="tab-admin">
+ <div style="margin-bottom:24px;">
+ <h3 style="font-family:var(--font-display); font-size:20px; font-weight:700; margin-bottom:8px;">Admin UI system</h3>
+ <p style="font-size:14px; color:var(--ink-60); line-height:1.7; max-width:600px;">Monochrome-first, with a single swappable accent colour. Clean, functional, fast to scan. Each client deployment replaces the default Magenta accent with their own primary brand colour.</p>
+ </div>
+ <div class="ui-grid">
+ <div class="ui-sidebar">
+ <div style="font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-40); padding:8px 12px; margin-bottom:4px;">Navigation</div>
+ <div class="ui-sidebar-item active"><div class="ui-dot"></div>Dashboard</div>
+ <div class="ui-sidebar-item"><div class="ui-dot" style="background:var(--ink-10);"></div>Brand assets</div>
+ <div class="ui-sidebar-item"><div class="ui-dot" style="background:var(--ink-10);"></div>Colours</div>
+ <div class="ui-sidebar-item"><div class="ui-dot" style="background:var(--ink-10);"></div>Typography</div>
+ <div class="ui-sidebar-item"><div class="ui-dot" style="background:var(--ink-10);"></div>Templates</div>
+ <div class="ui-sidebar-item"><div class="ui-dot" style="background:var(--ink-10);"></div>Team access</div>
+ <div class="ui-sidebar-item"><div class="ui-dot" style="background:var(--ink-10);"></div>Settings</div>
+ </div>
+ <div class="ui-main">
+ <div class="ui-card">
+ <div class="ui-card-title">Components - button set</div>
+ <div class="btn-row">
+ <button class="btn btn-primary">Primary action</button>
+ <button class="btn btn-accent">Accent (client colour)</button>
+ <button class="btn btn-secondary">Secondary</button>
+ <button class="btn btn-ghost">Ghost</button>
+ <button class="btn btn-danger">Destructive</button>
+ </div>
+ <div class="accent-note">The <strong>Accent</strong> button colour is the only element that changes per-client. Everything else - background, borders, type, icons - stays monochrome Ink and white. This creates a clean canvas that makes any client's brand colour read clearly.</div>
+ </div>
+ <div class="ui-card">
+ <div class="ui-card-title">Type scale in UI context</div>
+ <div style="display:flex; flex-direction:column; gap:6px;">
+ <div style="font-family:'Poppins',sans-serif; font-weight:700; font-size:20px; letter-spacing:-0.01em;">Page title - Poppins 700</div>
+ <div style="font-size:14px; font-weight:600; color:var(--ink);">Section heading - Poppins 600</div>
+ <div style="font-size:13px; color:var(--ink-60);">Body text - Poppins 400, 13px, ink-60</div>
+ <div style="font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-40);">Label - Poppins 500, 11px, uppercase</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- System 3 -->
+  <div class="system-content" id="tab-output">
+    <div style="margin-bottom:24px;">
+      <h3 style="font-family:var(--font-display); font-size:20px; font-weight:700; margin-bottom:8px;">Client output system</h3>
+      <p style="font-size:14px; color:var(--ink-60); line-height:1.7; max-width:640px;">The structural shell is almost invisible - neutral grey borders, off-white surfaces, no Huejar colours anywhere. The client's own fonts, colours, and brand language take complete ownership. The example below uses a fictional client "Acme Corp" with their own typeface (Playfair Display), navy, and coral palette - nothing from the Huejar brand appears inside the content areas.</p>
+    </div>
+
+    <style>
+      .acme-shell { font-family: system-ui, -apple-system, sans-serif; border: 1px solid #e0e2e6; border-radius: 12px; overflow: hidden; background: #f5f5f6; }
+      .acme-topbar { background: #ffffff; border-bottom: 1px solid #e0e2e6; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; height: 52px; }
+      .acme-topbar-brand { font-size: 13px; font-weight: 500; color: #6b7280; letter-spacing: 0.02em; }
+      .acme-topbar-nav { display: flex; gap: 4px; }
+      .acme-topbar-nav a { font-size: 12px; color: #6b7280; text-decoration: none; padding: 5px 12px; border-radius: 4px; }
+      .acme-topbar-nav a.active { background: #f0f0f1; color: #1a1a1a; font-weight: 500; }
+      .acme-body { padding: 28px; }
+      .acme-hero { border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+      .acme-hero-inner { background: #0d2144; padding: 40px 36px; }
+      .acme-hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 12px; font-family: system-ui, sans-serif; }
+      .acme-hero-title { font-family: "Playfair Display", Georgia, serif; font-size: 38px; font-weight: 700; color: #ffffff; line-height: 1.15; margin-bottom: 12px; }
+      .acme-hero-title em { font-style: italic; color: #f26b4e; }
+      .acme-hero-sub { font-family: system-ui, sans-serif; font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; max-width: 460px; font-weight: 300; }
+      .acme-hero-bar { height: 4px; background: linear-gradient(90deg, #f26b4e, #f9a74b, #0d2144); }
+      .acme-section-title { font-family: system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e0e2e6; }
+      .acme-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+      .acme-card { background: #ffffff; border: 1px solid #e8e9eb; border-radius: 8px; padding: 20px; }
+      .acme-card-icon { width: 36px; height: 36px; border-radius: 8px; margin-bottom: 14px; }
+      .acme-card-title { font-family: "Playfair Display", Georgia, serif; font-size: 15px; font-weight: 700; color: #0d2144; margin-bottom: 6px; }
+      .acme-card-desc { font-family: system-ui, sans-serif; font-size: 12px; color: #6b7280; line-height: 1.55; }
+      .acme-card-link { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 600; color: #f26b4e; font-family: system-ui, sans-serif; text-decoration: none; }
+      .acme-colours { display: flex; gap: 8px; margin-bottom: 20px; }
+      .acme-colour-chip { flex: 1; border-radius: 6px; overflow: hidden; }
+      .acme-colour-swatch { height: 44px; }
+      .acme-colour-label { background: white; border: 1px solid #e8e9eb; border-top: none; border-radius: 0 0 6px 6px; padding: 6px 8px; }
+      .acme-colour-name { font-size: 11px; font-weight: 600; color: #1a1a1a; font-family: system-ui, sans-serif; display: block; }
+      .acme-colour-hex { font-size: 10px; color: #9ca3af; font-family: monospace; }
+      .acme-rule-box { background: #ffffff; border: 1px solid #e0e2e6; border-left: 3px solid #e0e2e6; border-radius: 0 6px 6px 0; padding: 12px 16px; font-size: 12px; color: #6b7280; font-family: system-ui, sans-serif; line-height: 1.6; }
+      .acme-rule-box strong { color: #374151; font-weight: 600; }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <div class="acme-shell">
+      <div class="acme-topbar">
+        <span class="acme-topbar-brand">Acme Corp - Brand Portal</span>
+        <nav class="acme-topbar-nav">
+          <a href="#" class="active">Overview</a>
+          <a href="#">Logos</a>
+          <a href="#">Colours</a>
+          <a href="#">Typography</a>
+          <a href="#">Guidelines</a>
+        </nav>
+      </div>
+      <div class="acme-body">
+        <div class="acme-hero">
+          <div class="acme-hero-inner">
+            <div class="acme-hero-eyebrow">Acme Corp - Brand Identity</div>
+            <div class="acme-hero-title">Everything your team<br>needs to <em>stay on brand.</em></div>
+            <div class="acme-hero-sub">Logos, colours, fonts, and guidelines - all in one place, always up to date.</div>
+          </div>
+          <div class="acme-hero-bar"></div>
+        </div>
+        <div class="acme-section-title">Brand assets</div>
+        <div class="acme-cards">
+          <div class="acme-card">
+            <div class="acme-card-icon" style="background:#0d2144;"></div>
+            <div class="acme-card-title">Logo files</div>
+            <div class="acme-card-desc">SVG, PNG and EPS variants for all contexts - light, dark, and single colour.</div>
+            <a class="acme-card-link" href="#">Download all</a>
+          </div>
+          <div class="acme-card">
+            <div class="acme-card-icon" style="background:#f26b4e;"></div>
+            <div class="acme-card-title">Colour palette</div>
+            <div class="acme-card-desc">Primary, secondary, and tint values with hex, RGB, and CMYK references.</div>
+            <a class="acme-card-link" href="#">View palette</a>
+          </div>
+          <div class="acme-card">
+            <div class="acme-card-icon" style="background:#f9a74b;"></div>
+            <div class="acme-card-title">Typography</div>
+            <div class="acme-card-desc">Playfair Display for headlines, Inter for body. Weights, sizes, and usage rules.</div>
+            <a class="acme-card-link" href="#">View type spec</a>
+          </div>
+        </div>
+        <div class="acme-section-title">Primary colours</div>
+        <div class="acme-colours">
+          <div class="acme-colour-chip">
+            <div class="acme-colour-swatch" style="background:#0d2144;"></div>
+            <div class="acme-colour-label"><span class="acme-colour-name">Navy</span><span class="acme-colour-hex">#0D2144</span></div>
+          </div>
+          <div class="acme-colour-chip">
+            <div class="acme-colour-swatch" style="background:#f26b4e;"></div>
+            <div class="acme-colour-label"><span class="acme-colour-name">Coral</span><span class="acme-colour-hex">#F26B4E</span></div>
+          </div>
+          <div class="acme-colour-chip">
+            <div class="acme-colour-swatch" style="background:#f9a74b;"></div>
+            <div class="acme-colour-label"><span class="acme-colour-name">Amber</span><span class="acme-colour-hex">#F9A74B</span></div>
+          </div>
+          <div class="acme-colour-chip">
+            <div class="acme-colour-swatch" style="background:#e8ecf2;"></div>
+            <div class="acme-colour-label"><span class="acme-colour-name">Mist</span><span class="acme-colour-hex">#E8ECF2</span></div>
+          </div>
+          <div class="acme-colour-chip">
+            <div class="acme-colour-swatch" style="background:#ffffff; border:1px solid #e8e9eb;"></div>
+            <div class="acme-colour-label"><span class="acme-colour-name">White</span><span class="acme-colour-hex">#FFFFFF</span></div>
+          </div>
+        </div>
+        <div class="acme-rule-box">
+          <strong>How the Huejar shell works here:</strong> The nav bar, card borders, section labels, backgrounds, and layout scaffolding above use only neutral system greys (#e0e2e6, #f5f5f6, #6b7280). No Huejar brand colours appear anywhere in the chrome. The navy, coral, amber, and Playfair Display typeface are all Acme Corp's own brand - pulled entirely from their brand data stored in Huejar.
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- 9. FORMAT RULES -->
+<!-- ═══════════════════════════════════ -->
+<section id="rules">
+ <div class="section-header">
+ <p class="section-number">09 - Format rules</p>
+ <h2 class="section-title">Per-surface guidance</h2>
+ <p class="section-desc">The brand adapts to each format. These are the non-negotiables for each context.</p>
+ </div>
+
+ <div class="format-grid">
+ <div class="format-card">
+ <div class="format-icon">🌐</div>
+ <div class="format-name">Web / marketing site</div>
+ <ul class="format-rules-list">
+ <li>Poppins across all display and body contexts</li>
+ <li>Base size 16px, line-height 1.6 minimum</li>
+ <li>Dark hero (Ink bg) with white text is the default opener</li>
+ <li>Max content width 1200px, side padding 48px desktop / 24px mobile</li>
+ <li>One gradient per page - hero use only</li>
+ <li>Product screenshots only - no illustration or stock photography</li>
+ </ul>
+ </div>
+ <div class="format-card">
+ <div class="format-icon">📊</div>
+ <div class="format-name">PowerPoint</div>
+ <ul class="format-rules-list">
+ <li>Apply <span class="mono">Huejar-Office-Theme.xml</span> - never custom hex values</li>
+ <li>Title slides: Ink background + Poppins 700 headline in white</li>
+ <li>Content slides: Mist (#F4F5F7) background</li>
+ <li>One accent colour per deck - choose one accent colour per deck</li>
+ <li>Data charts: use Accent 1–5 in sequence from the theme palette</li>
+ <li>Footer: Huejar wordmark mono-white at ≥ 60px wide</li>
+ </ul>
+ </div>
+ <div class="format-card">
+ <div class="format-icon">📄</div>
+ <div class="format-name">Word / documents</div>
+ <ul class="format-rules-list">
+ <li>Apply the <span class="mono">Huejar.dotx</span> template</li>
+ <li>Body text: Poppins 11pt, Ink, line-height 1.5</li>
+ <li>Headings: Poppins Bold H1 22pt, H2 16pt, H3 13pt</li>
+ <li>Accent colour for headings: Navy only</li>
+ <li>No background fills on body paragraphs</li>
+ <li>Huejar wordmark in page header, right-aligned</li>
+ </ul>
+ </div>
+ <div class="format-card">
+ <div class="format-icon">✉️</div>
+ <div class="format-name">Email</div>
+ <ul class="format-rules-list">
+ <li>Max width 600px, white background only</li>
+ <li>Web-safe fallback stack: Georgia for display, -apple-system for body</li>
+ <li>CTA buttons: Magenta fill, white text, 6px border-radius</li>
+ <li>Footer: Huejar icon mark at 32px, Ink-40 supporting text</li>
+ <li>No background images in email - too unreliable across clients</li>
+ <li>Signature: name / role / huejar.com - no gradients</li>
+ </ul>
+ </div>
+ <div class="format-card">
+ <div class="format-icon">📱</div>
+ <div class="format-name">Social</div>
+ <ul class="format-rules-list">
+ <li>1080×1080 square and 1080×1920 story formats</li>
+ <li>Spectrum gradients permitted for social - one gradient per asset</li>
+ <li>Huejar icon mark in corner, minimum 64px, 80% opacity</li>
+ <li>Poppins Bold 700 for any headline text</li>
+ <li>Max two accent colours per asset - never the full palette</li>
+ <li>No more than 12 words of text on a single social image</li>
+ </ul>
+ </div>
+ <div class="format-card">
+ <div class="format-icon">🖥️</div>
+ <div class="format-name">Product UI</div>
+ <ul class="format-rules-list">
+ <li>System 2 rules apply - see the Admin UI tab above</li>
+ <li>Poppins used throughout UI chrome</li>
+ <li>Ink tints 05–20 for surfaces, borders, hover states</li>
+ <li>One accent per client instance - no palette mixing in UI</li>
+ <li>Min touch target 44×44px (mobile), 32×32px (desktop)</li>
+ <li>Error: Magenta. Success: Fern. Warning: Amber. Info: Sky.</li>
+ </ul>
+ </div>
+ </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- 10. DOS and DON'TS -->
+<!-- ═══════════════════════════════════ -->
+<section id="dosdonts">
+ <div class="section-header">
+ <p class="section-number">10 - Dos and don'ts</p>
+ <h2 class="section-title">The brand rules in plain language</h2>
+ </div>
+
+ <div class="dosdonts-grid">
+ <div class="dosdonts-col dos">
+ <h3>Do</h3>
+ <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text"><strong>Use Ink as the default text colour</strong> - never use grey values from outside the defined tint ramp</div></div>
+ <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text"><strong>Lead with clarity</strong> - the product promise is clarity; the brand should feel the same way</div></div>
+ <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text"><strong>Let Poppins carry weight</strong> - use heavy weights large and sparingly; they don't need help from decoration</div></div>
+ <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text"><strong>Use the Office theme XML</strong> as the single source of truth in all Office documents</div></div>
+ <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text"><strong>Pair one accent with Ink and white</strong> - choose one accent colour per piece and commit to it</div></div>
+ <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text"><strong>Use product screenshots</strong> as the primary form of imagery - real, high-contrast, uncluttered</div></div>
+ <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text"><strong>Maintain logo clearspace</strong> - at least 1× the mark height on all sides, always</div></div>
+ <div class="dd-item"><div class="dd-icon">✓</div><div class="dd-text"><strong>Apply the colour ramp consistently</strong> - Ink-60 for secondary text, Ink-40 for captions, Ink-10 for borders</div></div>
+ </div>
+ <div class="dosdonts-col donts">
+ <h3>Don't</h3>
+ <div class="dd-item"><div class="dd-icon">✕</div><div class="dd-text"><strong>Don't use the full 8-colour palette at once</strong> - the jar mark is the only place all colours appear together</div></div>
+ <div class="dd-item"><div class="dd-icon">✕</div><div class="dd-text"><strong>Don't apply gradients to text</strong> - readable type always, gradients are for surfaces and graphics only</div></div>
+ <div class="dd-item"><div class="dd-icon">✕</div><div class="dd-text"><strong>Don't use the Huejar brand accent colours in client output UI</strong> - that space belongs to the client's brand</div></div>
+ <div class="dd-item"><div class="dd-icon">✕</div><div class="dd-text"><strong>Don't set Poppins below 11px</strong> - below this size it loses legibility</div></div>
+ <div class="dd-item"><div class="dd-icon">✕</div><div class="dd-text"><strong>Don't use illustration</strong> - Huejar's visual language is product-screenshot-led, not illustrated</div></div>
+ <div class="dd-item"><div class="dd-icon">✕</div><div class="dd-text"><strong>Don't place the logo on coloured or photographic backgrounds</strong> without the approved mono white variant</div></div>
+ <div class="dd-item"><div class="dd-icon">✕</div><div class="dd-text"><strong>Don't mix multiple gradients</strong> on a single asset - one gradient maximum per piece</div></div>
+ <div class="dd-item"><div class="dd-icon">✕</div><div class="dd-text"><strong>Don't use off-brand greys</strong> - all neutral values must come from the Ink tint ramp, not from ad-hoc hex codes</div></div>
+ </div>
+ </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- 11. QUICK REFERENCE -->
+<!-- ═══════════════════════════════════ -->
+<section id="reference">
+ <div class="section-header">
+ <p class="section-number">11 - Quick reference</p>
+ <h2 class="section-title">Everything at a glance</h2>
+ </div>
+
+ <table class="qr-table">
+ <thead>
+ <tr><th>Element</th><th>Value</th><th>Notes</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Primary brand colour</td><td><span class="mono">#0F172A</span> Ink</td><td>Default text, dark backgrounds, structural elements</td></tr>
+ <tr><td>Primary accent</td><td><span class="mono">#E93D82</span> Magenta</td><td>CTAs, highlights, primary interactive elements</td></tr>
+ <tr><td>Background</td><td><span class="mono">#FFFFFF</span> White</td><td>Primary canvas; <span class="mono">#F4F5F7</span> Mist for secondary areas</td></tr>
+ <tr><td>Display typeface</td><td>Poppins ExtraBold 800</td><td>Google Fonts - free, open licence</td></tr>
+ <tr><td>Body typeface</td><td>Poppins 300 / 400 / 500</td><td>Google Fonts - free, open licence</td></tr>
+ <tr><td>Logo minimum width</td><td>Full lockup: 200px · Icon: 32px</td><td>Below these sizes, quality degrades</td></tr>
+ <tr><td>Clearspace</td><td>1× mark height on all sides</td><td>Non-negotiable in all contexts</td></tr>
+ <tr><td>Approved gradients</td><td>Midnight Arc · Spectrum Warm · Spectrum Cool</td><td>Hero and social use only - never on body text</td></tr>
+ <tr><td>Office theme file</td><td><span class="mono">Huejar-Office-Theme.xml</span></td><td>Single source of truth for all Office documents</td></tr>
+ <tr><td>Photoshop swatches</td><td><span class="mono">Huejar.aco</span></td><td>Load via Edit → Presets → Preset Manager</td></tr>
+ <tr><td>Adobe swatches</td><td><span class="mono">Huejar.ase</span></td><td>Compatible with Illustrator, InDesign, Photoshop</td></tr>
+ <tr><td>Admin UI accent</td><td>One colour per client instance</td><td>Default is Magenta; clients swap to their own primary</td></tr>
+ <tr><td>Client output chrome</td><td>Ink tints 05–20 only</td><td>No Huejar accent colours in client-facing portal UI</td></tr>
+ <tr><td>Social format</td><td>1080×1080 · 1080×1920</td><td>Max 12 words per image; one gradient max</td></tr>
+ <tr><td>Email max width</td><td>600px</td><td>White background only; Magenta CTAs</td></tr>
+ </tbody>
+ </table>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 564.05 154.09">
+ <rect x="5" y="28.99" width="120" height="120" rx="16" ry="16" fill="#FAFAFB"/>
+ <rect x="15.09" y="0" width="100" height="16" rx="5" ry="5" fill="#FAFAFB"/>
+ <path d="M17.78,81.99h62c2.76,0,5,2.24,5,5v9H12.78v-9c0-2.76,2.24-5,5-5Z" transform="translate(-40.21 137.77) rotate(-90)" fill="#E93D82"/>
+ <rect x="26.78" y="81.99" width="72" height="14" transform="translate(-26.21 151.77) rotate(-90)" fill="#F76B15"/>
+ <rect x="40.78" y="81.99" width="72" height="14" transform="translate(-12.21 165.77) rotate(-90)" fill="#F5A524"/>
+ <rect x="54.78" y="81.99" width="72" height="14" transform="translate(1.79 179.77) rotate(-90)" fill="#0EA5E9"/>
+ <path d="M68.78,81.99h72v9c0,2.76-2.24,5-5,5h-62c-2.76,0-5-2.24-5-5v-9h0Z" transform="translate(15.79 193.77) rotate(-90)" fill="#8B5CF6"/>
+ <path fill="#FAFAFB" d="M161.16,134.78V32.62h20.24v43.05l-2.43-3.24c1.71-4.41,4.47-7.67,8.3-9.78,3.82-2.11,8.3-3.17,13.43-3.17,5.58,0,10.46,1.17,14.64,3.51,4.18,2.34,7.44,5.6,9.78,9.78,2.34,4.18,3.51,9.07,3.51,14.64v47.37h-20.24v-43.05c0-2.88-.56-5.35-1.69-7.42-1.13-2.07-2.7-3.69-4.72-4.86-2.02-1.17-4.39-1.75-7.08-1.75s-4.95.59-7.02,1.75c-2.07,1.17-3.67,2.79-4.79,4.86-1.13,2.07-1.69,4.54-1.69,7.42v43.05h-20.24Z"/>
+ <path fill="#FAFAFB" d="M265.07,136.4c-5.94,0-11-1.28-15.18-3.85-4.18-2.56-7.36-6.14-9.51-10.73-2.16-4.59-3.24-9.94-3.24-16.06v-44.67h20.24v43.05c0,2.79.56,5.24,1.69,7.36,1.12,2.11,2.72,3.76,4.79,4.93,2.07,1.17,4.41,1.75,7.02,1.75s5.06-.58,7.09-1.75c2.02-1.17,3.6-2.81,4.72-4.93,1.12-2.11,1.69-4.57,1.69-7.36v-43.05h20.24v73.68h-18.89v-14.57l1.08,3.24c-1.71,4.41-4.48,7.67-8.3,9.78-3.82,2.11-8.3,3.17-13.43,3.17Z"/>
+ <path fill="#FAFAFB" d="M520.87,134.98V61.3h18.89v17.68l-1.35-2.56c1.62-6.21,4.3-10.41,8.03-12.62,3.73-2.2,8.16-3.31,13.29-3.31h4.32v17.54h-6.34c-4.95,0-8.95,1.51-12.01,4.52-3.06,3.02-4.59,7.27-4.59,12.75v39.67h-20.24Z"/>
+ <rect x="413.87" y="23.55" width="20.21" height="20.21" rx="2" ry="2" fill="#FAFAFB"/>
+ </svg>
+ <span>© 2025 Huejar · Brand Design System v1.0 · For internal and partner use only</span>
+</footer>
+
+<script>
+ const tabs = document.querySelectorAll('.system-tab');
+ const contents = document.querySelectorAll('.system-content');
+ tabs.forEach(tab => {
+ tab.addEventListener('click', () => {
+ tabs.forEach(t => t.classList.remove('active'));
+ contents.forEach(c => c.classList.remove('active'));
+ tab.classList.add('active');
+ document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+ });
+ });
+</script>
+</body>
+</html>
